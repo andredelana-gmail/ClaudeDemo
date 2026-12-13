@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Pip's Playland</title>
+<meta name="claude:search" content="A playful game hub for young kids, with a round green mascot and big colorful game cards. Kids play a number gate runner, a hungry hole that swallows only things in a category, and a letter tile triple-match, then earn stars and stickers. Educational arcade and puzzle games for ages 5 to 7.">
+<meta name="theme-color" content="#2bb673">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Playland">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- HUB -->
+<section id="hub" class="screen">
+  <div class="sky"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></div>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="pip" viewBox="0 0 100 100" aria-hidden="true"><use href="#pip"/></svg>
+      <h1>Pip's Playland</h1>
+    </div>
+    <div class="tb-right">
+      <button class="pill" id="stars-pill" aria-label="Sticker book"><span class="star">★</span> <b id="star-count">0</b></button>
+      <button class="round" id="settings-btn" aria-label="Settings">⚙</button>
+    </div>
+  </header>
+
+  <div class="hello">
+    <div class="bubble" id="pip-says">Hi! Pick a game!</div>
+  </div>
+
+  <main class="cards" id="cards"></main>
+
+  <button class="book-btn" id="book-btn"><span>📒</span> Sticker book</button>
+</section>
+
+<!-- GAME -->
+<section id="game" class="screen" hidden>
+  <div class="hud">
+    <button class="round" id="home-btn" aria-label="Back home">⌂</button>
+    <div class="hud-mid" id="hud-mid"></div>
+    <button class="round" id="say-btn" aria-label="Say it again">🔊</button>
+  </div>
+  <div id="stage"></div>
+</section>
+
+<!-- OVERLAYS -->
+<div id="win" class="overlay" hidden>
+  <div class="card-pop">
+    <div class="win-stars" id="win-stars"></div>
+    <h2 id="win-title">Hooray!</h2>
+    <p id="win-text"></p>
+    <div class="row">
+      <button class="big-btn go" id="next-btn">▶ Next</button>
+      <button class="big-btn alt" id="again-btn">↻</button>
+      <button class="big-btn alt" id="win-home-btn">⌂</button>
+    </div>
+  </div>
+</div>
+
+<div id="book" class="overlay" hidden>
+  <div class="card-pop wide">
+    <h2>My stickers</h2>
+    <p id="book-text"></p>
+    <div class="stickers" id="stickers"></div>
+    <button class="big-btn go" id="book-close">OK</button>
+  </div>
+</div>
+
+<div id="settings" class="overlay" hidden>
+  <div class="card-pop">
+    <h2>Grown-ups</h2>
+    <label class="toggle"><input type="checkbox" id="opt-sound" checked> Sounds</label>
+    <label class="toggle"><input type="checkbox" id="opt-voice" checked> Pip's voice</label>
+    <button class="big-btn alt small" id="reset-btn">Reset progress</button>
+    <button class="big-btn go" id="settings-close">Done</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<canvas id="confetti"></canvas>
+
+<!-- Pip the mascot -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="pip" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="92" rx="30" ry="5" fill="rgba(0,0,0,.15)"/>
+      <path d="M50 8 C78 8 92 30 92 55 C92 78 74 90 50 90 C26 90 8 78 8 55 C8 30 22 8 50 8Z" fill="#2bb673"/>
+      <path d="M30 20 C38 13 50 12 58 14" stroke="#7ee0ad" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="36" cy="48" r="11" fill="#fff"/><circle cx="64" cy="48" r="11" fill="#fff"/>
+      <circle cx="38" cy="50" r="6" fill="#1d2b36"/><circle cx="66" cy="50" r="6" fill="#1d2b36"/>
+      <circle cx="40" cy="47" r="2" fill="#fff"/><circle cx="68" cy="47" r="2" fill="#fff"/>
+      <circle cx="24" cy="64" r="6" fill="#ff8fa3" opacity=".7"/><circle cx="76" cy="64" r="6" fill="#ff8fa3" opacity=".7"/>
+      <path d="M40 66 Q50 76 60 66" stroke="#1d2b36" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M50 8 Q54 -2 62 2" stroke="#2bb673" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="63" cy="2.5" r="4" fill="#ffd23f"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script src="js/core.js"></script>
+<script src="games/crowd-run.js"></script>
+<script src="games/gobble-hole.js"></script>
+<script src="games/letter-pals.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
